@@ -31,6 +31,18 @@ npm install        # или bun install
 node install.mjs --judge-model opencode-go/deepseek-v4.1-flash#low
 ```
 
+### Windows (WSL2)
+
+Нативный Windows не поддерживается: `@hamzaabili/opencode-sandbox` на `win32` работает fail-closed и отклоняет все shell-команды. Установщик тоже остановится с ошибкой на `win32`. Рабочий вариант — всё внутри WSL2:
+
+1. Установи OpenCode и Node.js 18+ **внутри WSL-дистрибутива** (например Ubuntu), а не в Windows. Проверь из WSL: `opencode --version` → `2.x`, `node --version` → `>=18`.
+2. Поставь bubblewrap: `sudo apt install -y bubblewrap`. На Ubuntu 24.04+ может понадобиться AppArmor-профиль `bwrap-userns-restrict` — см. README `@hamzaabili/opencode-sandbox` (раздел Requirements).
+3. Клонируй репозиторий и запусти установщик из WSL-шелла; конфиг окажется в Linux-пути `~/.config/opencode`. Авторизация провайдеров/моделей у WSL-инсталляции своя — подключи её заново (`/connect` или `opencode auth login`).
+4. Держи проекты в Linux-файловой системе (`~/projects/...`), а не в `/mnt/c/...` — иначе права и производительность песочницы будут ломаться.
+5. Если пользуешься OpenCode Desktop на Windows, направь его на сервер, запущенный в WSL (sandbox и плагины работают там, где запущен сервер), либо работай в терминале WSL / VS Code Remote‑WSL.
+
+Пути в установщике и плагине внутри WSL — обычные Linux-пути; shell для escalated-команд берётся из `$SHELL` (fallback `/bin/bash`).
+
 `--judge-model` задаёт модель-судью в формате `provider/model[#variant]`. Если параметр не указать, `auto-mode` возьмёт дефолтную модель локации:
 
 ```bash

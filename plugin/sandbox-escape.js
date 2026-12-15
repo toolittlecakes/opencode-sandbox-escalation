@@ -59,7 +59,7 @@ function expandHome(value) {
 
 function runOnHost(command, cwd, timeoutMs, signal) {
   return new Promise((resolve) => {
-    const shell = process.env.SHELL || "/bin/zsh";
+    const shell = process.env.SHELL || "/bin/bash";
     const child = spawn(shell, ["-lc", command], {
       cwd,
       env: process.env,

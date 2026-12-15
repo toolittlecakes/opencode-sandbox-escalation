@@ -304,6 +304,12 @@ function main() {
   }
 
   const judgeModel = options.judgeModelSpec ? parseJudgeModel(options.judgeModelSpec) : undefined;
+  if (process.platform === "win32") {
+    throw new Error(
+      "Native Windows is not supported by the sandbox plugin (it fails closed on win32). " +
+        "Install OpenCode, Node.js and this repository inside WSL2 (Linux), then run the installer from the WSL shell. See README → Windows (WSL2).",
+    );
+  }
   checkOpencodeVersion(options.skipVersionCheck);
 
   const configDir = resolveConfigDir(options.configDir);
