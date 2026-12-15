@@ -1,0 +1,20 @@
+{
+  "name": "opencode-sandbox-escalation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode V2 setup: OS sandbox for shell commands with model-reviewed explicit escalation",
+  "type": "module",
+  "bin": {
+    "opencode-sandbox-escalation": "./install.mjs"
+  },
+  "scripts": {
+    "setup": "node install.mjs",
+    "test": "node --test test/install.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  }
+}
