@@ -25,7 +25,7 @@
 ## Установка
 
 ```bash
-git clone <URL этого репозитория> opencode-sandbox-escalation
+git clone https://github.com/toolittlecakes/opencode-sandbox-escalation opencode-sandbox-escalation
 cd opencode-sandbox-escalation
 npm install        # или bun install
 node install.mjs --judge-model opencode-go/deepseek-v4.1-flash#low
